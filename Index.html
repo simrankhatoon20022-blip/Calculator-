@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Calculator</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: #1e1e2f; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; }
+  .calc { background: #2b2b40; padding: 16px; border-radius: 16px; width: 100%; max-width: 340px; box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+  #display { width: 100%; height: 70px; font-size: 32px; text-align: right; padding: 8px 12px; border: none; border-radius: 10px; background: #12121c; color: #fff; margin-bottom: 14px; }
+  .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  button { height: 60px; font-size: 22px; border: none; border-radius: 10px; background: #3a3a55; color: #fff; cursor: pointer; }
+  button:active { background: #55557a; }
+  .op { background: #ff9500; }
+  .clear { background: #e74c3c; }
+  .eq { background: #27ae60; }
+  .ad { margin: 16px 0; text-align: center; min-height: 50px; color: #888; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<div class="ad">
+  <!-- ADSTERRA CODE YAHAN (upar wala ad) -->
+</div>
+
+<div class="calc">
+  <input type="text" id="display" readonly value="0">
+  <div class="keys">
+    <button class="clear" onclick="clearAll()">C</button>
+    <button onclick="backspace()">⌫</button>
+    <button class="op" onclick="press('%')">%</button>
+    <button class="op" onclick="press('/')">÷</button>
+
+    <button onclick="press('7')">7</button>
+    <button onclick="press('8')">8</button>
+    <button onclick="press('9')">9</button>
+    <button class="op" onclick="press('*')">×</button>
+
+    <button onclick="press('4')">4</button>
+    <button onclick="press('5')">5</button>
+    <button onclick="press('6')">6</button>
+    <button class="op" onclick="press('-')">−</button>
+
+    <button onclick="press('1')">1</button>
+    <button onclick="press('2')">2</button>
+    <button onclick="press('3')">3</button>
+    <button class="op" onclick="press('+')">+</button>
+
+    <button onclick="press('0')">0</button>
+    <button onclick="press('.')">.</button>
+    <button class="eq" onclick="calculate()" style="grid-column: span 2;">=</button>
+  </div>
+</div>
+
+<div class="ad">
+  <!-- ADSTERRA CODE YAHAN (neeche wala ad) -->
+</div>
+
+<script>
+  const display = document.getElementById('display');
+  let expr = '';
+
+  function show() { display.value = expr === '' ? '0' : expr.replace(/\*/g, '×').replace(/\//g, '÷'); }
+  function press(ch) { expr += ch; show(); }
+  function clearAll() { expr = ''; show(); }
+  function backspace() { expr = expr.slice(0, -1); show(); }
+  function calculate() {
+    try {
+      if (!/^[0-9+\-*/.%() ]+$/.test(expr)) return;
+      const result = Function('"use strict"; return (' + expr.replace(/%/g, '/100') + ')')();
+      expr = String(Math.round(result * 1e10) / 1e10);
+    } catch (e) {
+      expr = '';
+      display.value = 'Error';
+      return;
+    }
+    show();
+  }
+</script>
+
+</body>
+</html>
